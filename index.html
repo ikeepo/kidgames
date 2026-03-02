@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打字学习小游戏</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background-color: #e3f2fd; margin: 0; transition: background-color 0.5s; }
+        .setup-box { background: #fff; padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 2px dashed #90caf9; }
+        .game-card { text-align: center; background: white; padding: 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 5px solid #64b5f6; }
+        h1 { color: #1976d2; margin-top: 0; }
+        input { font-size: 2rem; padding: 10px; width: 280px; text-align: center; border: 3px solid #bbdefb; border-radius: 15px; outline: none; text-transform: uppercase; }
+        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; background: #2196f3; color: white; border: none; border-radius: 10px; }
+        .target-display { font-size: 1.5rem; color: #f57c00; margin: 10px 0; font-weight: bold; }
+        .hint { color: #666; font-size: 0.9rem; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="setup-box">
+    <span>家长设置目标名字: </span>
+    <input type="text" id="targetSetter" placeholder="输入名字" style="font-size: 1rem; width: 150px; text-transform: uppercase;">
+    <button onclick="setNewTarget()">确 定</button>
+</div>
+
+<div class="game-card">
+    <h1>比比看，谁打得准！</h1>
+    <div class="target-display">目标名字: <span id="currentTarget">TERRY</span></div>
+    <input type="text" id="gameInput" placeholder="准备好了吗？" autocomplete="off">
+    <p class="hint">输入后请按回车键 (Enter)</p>
+</div>
+
+<script>
+    let targetName = "TERRY"; // 默认名字
+
+    const targetSetter = document.getElementById('targetSetter');
+    const currentTargetDisplay = document.getElementById('currentTarget');
+    const gameInput = document.getElementById('gameInput');
+
+    // 设置新目标
+    function setNewTarget() {
+        const newName = targetSetter.value.trim().toUpperCase();
+        if (newName) {
+            targetName = newName;
+            currentTargetDisplay.innerText = targetName;
+            targetSetter.value = "";
+            alert("目标已更改为: " + targetName);
+        }
+    }
+
+    // 语音合成
+    function speak(text, lang) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    gameInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            const userInput = gameInput.value.trim().toUpperCase();
+
+            if (userInput === targetName) {
+                speak("Good job!", 'en-US');
+                document.body.style.backgroundColor = "#c8e6c9";
+                setTimeout(() => {
+                    document.body.style.backgroundColor = "#e3f2fd";
+                    gameInput.value = "";
+                }, 1500);
+            } else {
+                speak("哦哦哦哦哦哦", 'zh-CN');
+                gameInput.style.borderColor = "#ff5252";
+                setTimeout(() => gameInput.style.borderColor = "#bbdefb", 800);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
